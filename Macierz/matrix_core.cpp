@@ -48,3 +48,45 @@ matrix& matrix::alokuj(int new_n) {
 }
 
 
+matrix& matrix::wstaw(int x, int y, int wartosc) {
+    if (x >= 0 && x < n && y >= 0 && y < n && data) {
+        data[x * n + y] = wartosc;
+    }
+    return *this;
+}
+
+int matrix::pokaz(int x, int y) {
+    if (x >= 0 && x < n && y >= 0 && y < n && data) {
+        return data[x * n + y];
+    }
+    throw std::out_of_range("Indeks poza zakresem macierzy");
+}
+
+matrix& matrix::dowroc(void) {
+    if (!data || n <= 1) return *this;
+    for (int i = 0; i < n; ++i) {
+        for (int j = i + 1; j < n; ++j) {
+            std::swap(data[i * n + j], data[j * n + i]);
+        }
+    }
+    return *this;
+}
+
+matrix& matrix::losuj(void) {
+    if (!data) return *this;
+    for (int i = 0; i < n * n; ++i) {
+        data[i] = std::rand() % 10;
+    }
+    return *this;
+}
+
+matrix& matrix::losuj(int x) {
+    if (!data || n == 0 || x <= 0) return *this;
+    for (int i = 0; i < x; ++i) {
+        int r = std::rand() % n;
+        int c = std::rand() % n;
+        data[r * n + c] = std::rand() % 10;
+    }
+    return *this;
+}
+
