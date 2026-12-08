@@ -23,6 +23,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="matrix_arith.cpp" />
+    <ClCompile Include="matrix_comp.cpp" />
     <ClCompile Include="matrix_core.cpp" />
     <ClCompile Include="matrix_patterns.cpp" />
   </ItemGroup>

@@ -19,7 +19,7 @@ matrix::matrix(int n, int* t) : data(nullptr), n(0), allocated_n(0) {
     }
 }
 
-matrix::matrix(matrix& m) : data(nullptr), n(0), allocated_n(0) {
+matrix::matrix(const matrix& m) : data(nullptr), n(0), allocated_n(0) {
     if (m.n > 0) {
         alokuj(m.n);
         for (int i = 0; i < n * n; ++i) {

@@ -1,4 +1,5 @@
 #include "matrix.h"
+#include "matrix.h"
 
 
 matrix& matrix::diagonalna(int* t) {

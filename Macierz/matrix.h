@@ -14,7 +14,7 @@ public:
     matrix(void);
     matrix(int n);
     matrix(int n, int* t);
-    matrix(matrix& m);
+    matrix(const matrix& m);
     ~matrix(void);
 
     matrix& alokuj(int n);
@@ -49,6 +49,7 @@ public:
     matrix& operator+=(int a);
     matrix& operator-=(int a);
     matrix& operator*=(int a);
+    matrix& operator=(int a);
     matrix& operator()(double a);
     bool operator==(const matrix& m);
     bool operator>(const matrix& m);

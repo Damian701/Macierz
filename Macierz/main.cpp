@@ -2,6 +2,10 @@
 #include <iostream>
 #include <fstream>
 #include <ctime>
+#include <cstdlib>
+#include <memory>
+#include <stdexcept>
+#include "matrix.h"
 
 // Pomocnicza funkcja generująca i wczytująca plik z danymi dla n=30
 void zapiszPrzykladowyPlik(const std::string& nazwa, int n) {
