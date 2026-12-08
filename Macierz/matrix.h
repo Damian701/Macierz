@@ -8,7 +8,7 @@ class matrix {
 private:
     std::unique_ptr<int[]> data;
     int n;            // aktualny wymiar macierzy (n x n)
-    int allocated_n;  // faktycznie zaalokowany wymiar (dla metody alokuj)
+    int allocated_n;  // faktycznie zaalokowany wymiar
 
 public:
     matrix(void);
@@ -32,6 +32,27 @@ public:
     matrix& pod_przekatna(void);
     matrix& nad_przekatna(void);
     matrix& szachownica(void);
+
+    matrix& operator+(matrix& m);
+    matrix& operator*(matrix& m);
+    matrix& operator+(int a);
+    matrix& operator*(int a);
+    matrix& operator-(int a);
+    friend matrix operator+(int a, matrix& m);
+    friend matrix operator*(int a, matrix& m);
+    friend matrix operator-(int a, matrix& m);
+    friend std::ostream& operator<<(std::ostream& o, matrix& m);
+
+
+    matrix& operator++(int);
+    matrix& operator--(int);
+    matrix& operator+=(int a);
+    matrix& operator-=(int a);
+    matrix& operator*=(int a);
+    matrix& operator()(double a);
+    bool operator==(const matrix& m);
+    bool operator>(const matrix& m);
+    bool operator<(const matrix& m);
 
     int rozmiar() const { return n; }
 };
