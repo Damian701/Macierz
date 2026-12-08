@@ -42,3 +42,26 @@ matrix& matrix::operator()(double a) {
     }
     return *this;
 }
+bool matrix::operator==(const matrix& m) {
+    if (n != m.n) return false;
+    for (int i = 0; i < n * n; ++i) {
+        if (data[i] != m.data[i]) return false;
+    }
+    return true;
+}
+
+bool matrix::operator>(const matrix& m) {
+    if (n != m.n) return false;
+    for (int i = 0; i < n * n; ++i) {
+        if (!(data[i] > m.data[i])) return false;
+    }
+    return true;
+}
+
+bool matrix::operator<(const matrix& m) {
+    if (n != m.n) return false;
+    for (int i = 0; i < n * n; ++i) {
+        if (!(data[i] < m.data[i])) return false;
+    }
+    return true;
+}
