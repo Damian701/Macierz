@@ -40,3 +40,48 @@ std::ostream& operator<<(std::ostream& o, matrix& m) {
     }
     return o;
 }
+
+matrix& matrix::operator+(int a) {
+    for (int i = 0; i < n * n; ++i) {
+        data[i] += a;
+    }
+    return *this;
+}
+
+matrix& matrix::operator*(int a) {
+    for (int i = 0; i < n * n; ++i) {
+        data[i] *= a;
+    }
+    return *this;
+}
+
+matrix& matrix::operator-(int a) {
+    for (int i = 0; i < n * n; ++i) {
+        data[i] -= a;
+    }
+    return *this;
+}
+
+matrix operator+(int a, matrix& m) {
+    matrix wynik(m);
+    for (int i = 0; i < wynik.n * wynik.n; ++i) {
+        wynik.data[i] = a + m.data[i];
+    }
+    return wynik;
+}
+
+matrix operator*(int a, matrix& m) {
+    matrix wynik(m);
+    for (int i = 0; i < wynik.n * wynik.n; ++i) {
+        wynik.data[i] = a * m.data[i];
+    }
+    return wynik;
+}
+
+matrix operator-(int a, matrix& m) {
+    matrix wynik(m);
+    for (int i = 0; i < wynik.n * wynik.n; ++i) {
+        wynik.data[i] = a - m.data[i];
+    }
+    return wynik;
+}
