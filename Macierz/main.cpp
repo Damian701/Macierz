@@ -1,13 +1,30 @@
+/**
+ * @file main.cpp
+ * @brief Plik główny uruchamiający testy funkcjonalności klasy matrix.
+ *
+ * Zawiera funkcje pomocnicze do zapisu i odczytu danych testowych z pliku
+ * oraz funkcję main() weryfikującą działanie metod, operatorów i zabezpieczeń
+ * klasy matrix (w tym dla macierzy o wymiarach n >= 30).
+ */
+
 #include "matrix.h"
 #include <iostream>
 #include <fstream>
+#include <string>
 #include <ctime>
 #include <cstdlib>
 #include <memory>
 #include <stdexcept>
-#include "matrix.h"
 
-// Pomocnicza funkcja generująca i wczytująca plik z danymi dla n=30
+ /**
+  * @brief Generuje i zapisuje do pliku tekstowego przykładowe dane dla macierzy kwadratowej.
+  *
+  * W pierwszej linii pliku zapisywany jest wymiar macierzy @p n, a następnie
+  * @p n * @p n liczb całkowitych z zakresu od 1 do 9 oddzielonych spacjami.
+  *
+  * @param nazwa Nazwa (lub ścieżka) pliku wyjściowego.
+  * @param n Wymiar generowanej macierzy kwadratowej (n x n).
+  */
 void zapiszPrzykladowyPlik(const std::string& nazwa, int n) {
     std::ofstream plik(nazwa);
     plik << n << "\n";
@@ -17,6 +34,15 @@ void zapiszPrzykladowyPlik(const std::string& nazwa, int n) {
     plik.close();
 }
 
+/**
+ * @brief Wczytuje macierz kwadratową z pliku tekstowego.
+ *
+ * Odczytuje wymiar macierzy z początku pliku, alokuje tymczasowy bufor
+ * przy użyciu std::unique_ptr, wczytuje elementy i tworzy obiekt klasy matrix.
+ *
+ * @param nazwa Nazwa (lub ścieżka) pliku wejściowego.
+ * @return Obiekt klasy matrix utworzony na podstawie danych z pliku.
+ */
 matrix wczytajZPliku(const std::string& nazwa) {
     std::ifstream plik(nazwa);
     int n = 0;
@@ -28,12 +54,25 @@ matrix wczytajZPliku(const std::string& nazwa) {
     return matrix(n, buf.get());
 }
 
+/**
+ * @brief Funkcja główna programu testująca klasę matrix.
+ *
+ * Kolejno testuje:
+ * 1. Podstawowe metody i wzorce (diagonalna, wstaw, dowroc, przekatna).
+ * 2. Operatory arytmetyczne macierzowe oraz z typem int.
+ * 3. Operatory inkrementacji, dekrementacji, przypisania złożonego oraz operator().
+ * 4. Operatory porównania (>, <, ==).
+ * 5. Obsługę wyjątku przy próbie mnożenia macierzy o niezgodnych wymiarach.
+ * 6. Wczytywanie i modyfikację dużej macierzy (n = 30) z pliku.
+ *
+ * @return Kod zakończenia programu (0 oznacza poprawne wykonanie).
+ */
 int main() {
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
 
     // 1. Testy Etapu 1 (podstawy i wzorce)
     matrix A(3);
-    int t3[3] = {1, 2, 3};
+    int t3[3] = { 1, 2, 3 };
     A.diagonalna(t3);
     std::cout << "Macierz A (diagonalna):\n" << A << "\n";
 
@@ -49,7 +88,7 @@ int main() {
     A + B;
     std::cout << "A + B:\n" << A << "\n";
 
-    A * B;
+    A* B;
     std::cout << "A * B:\n" << A << "\n";
 
     A + 2;
@@ -80,8 +119,9 @@ int main() {
     try {
         matrix M2(2);
         matrix M4(4);
-        M2 * M4;
-    } catch (const std::invalid_argument& e) {
+        M2* M4;
+    }
+    catch (const std::invalid_argument& e) {
         std::cout << "Zlapano wyjatek (poprawne zabezpieczenie): " << e.what() << "\n\n";
     }
 
@@ -90,7 +130,7 @@ int main() {
     matrix Duza = wczytajZPliku("dane30.txt");
     Duza += 1;
     std::cout << "Duza macierz 30x30 wczytana z pliku. Element [29][29] po +=1: "
-              << Duza.pokaz(29, 29) << "\n";
+        << Duza.pokaz(29, 29) << "\n";
 
     return 0;
 }
